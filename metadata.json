@@ -1,0 +1,6 @@
+{
+  "name": "CutFlow",
+  "description": "Fast dark-mode TikTok video remix studio with precision clipping, smart merge transitions, custom .cube LUT grading, real-time chroma key, and 4K hardware-accelerated export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

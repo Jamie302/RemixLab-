@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Switchable Dark-Mode Mood Palettes (WCAG AA contrast compliant) */
+:root,
+[data-mood="midnight"] {
+  --bg-canvas: #090a0e;
+  --bg-surface: #11131a;
+  --bg-elevated: #171a24;
+  --bg-hover: #1e222f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f5f7;
+  --text-secondary: #a1a7b8;
+  --text-muted: #737a8c;
+  --accent: #ff3b5c;
+  --accent-hover: #ff5270;
+  --accent-soft: rgba(255, 59, 92, 0.16);
+  --accent-fg: #ffffff;
+  --track-video: #263149;
+  --track-video-border: #3c4f76;
+  --track-overlay: #1d3c34;
+  --track-overlay-border: #2f6c5b;
+  --track-audio: #332544;
+  --track-audio-border: #5c417d;
+  --checker-a: #1a1d26;
+  --checker-b: #252936;
+}
+
+[data-mood="cinema"] {
+  --bg-canvas: #0d0c0a;
+  --bg-surface: #151310;
+  --bg-elevated: #1d1a15;
+  --bg-hover: #26221c;
+  --border-subtle: rgba(255, 244, 224, 0.08);
+  --border-strong: rgba(255, 244, 224, 0.16);
+  --text-primary: #f5f2eb;
+  --text-secondary: #b0a899;
+  --text-muted: #7d7567;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-fg: #141008;
+  --track-video: #383022;
+  --track-video-border: #63543a;
+  --track-overlay: #1f362c;
+  --track-overlay-border: #38634f;
+  --track-audio: #362522;
+  --track-audio-border: #69443d;
+  --checker-a: #1c1914;
+  --checker-b: #29241d;
+}
+
+[data-mood="studio"] {
+  --bg-canvas: #080c10;
+  --bg-surface: #0f151c;
+  --bg-elevated: #151e28;
+  --bg-hover: #1c2734;
+  --border-subtle: rgba(210, 232, 255, 0.08);
+  --border-strong: rgba(210, 232, 255, 0.17);
+  --text-primary: #eff4f9;
+  --text-secondary: #98abc0;
+  --text-muted: #677a90;
+  --accent: #38bdf8;
+  --accent-hover: #5ccbff;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-fg: #07131a;
+  --track-video: #1e3247;
+  --track-video-border: #33577b;
+  --track-overlay: #193b39;
+  --track-overlay-border: #2c6b66;
+  --track-audio: #2a2845;
+  --track-audio-border: #4a457a;
+  --checker-a: #151d26;
+  --checker-b: #1e2a36;
+}
+
+[data-mood="velvet"] {
+  --bg-canvas: #0b090f;
+  --bg-surface: #130f1a;
+  --bg-elevated: #1b1626;
+  --bg-hover: #241d33;
+  --border-subtle: rgba(235, 220, 255, 0.08);
+  --border-strong: rgba(235, 220, 255, 0.17);
+  --text-primary: #f5f1fa;
+  --text-secondary: #a89db8;
+  --text-muted: #766a87;
+  --accent: #c084fc;
+  --accent-hover: #d1a3fd;
+  --accent-soft: rgba(192, 132, 252, 0.17);
+  --accent-fg: #14091f;
+  --track-video: #2f2344;
+  --track-video-border: #533e78;
+  --track-overlay: #1c363e;
+  --track-overlay-border: #31606e;
+  --track-audio: #3b2238;
+  --track-audio-border: #6e3d68;
+  --checker-a: #1b1524;
+  --checker-b: #271f33;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.005em;
+    transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+}
+
+/* Fluid compositor-only transitions */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes playPulse {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-enter {
+  animation: backdropEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mood-transition {
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Studio Range Sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  cursor: grab;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  cursor: grab;
+}
+
+/* Transparency checkerboard for Chroma Key preview */
+.chroma-checker {
+  background-image: linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: var(--checker-b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-enter,
+  .animate-modal-enter,
+  .animate-backdrop-enter,
+  .mood-transition {
+    animation: none !important;
+    transition: none !important;
+  }
+}

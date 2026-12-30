@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — RemixLab</title>
+    <meta
+      name="description"
+      content="Privacy Policy for RemixLab Video Remix Studio: local-first video editing, OAuth 2.0 social account linking, token security, and data deletion."
+    />
+    <meta name="theme-color" content="#090a0e" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090a0e;
+        --surface: #11131a;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f4f5f7;
+        --secondary: #a1a7b8;
+        --muted: #7d8597;
+        --accent: #ff3b5c;
+        --accent-soft: rgba(255, 59, 92, 0.16);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .bar {
+        max-width: 768px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+      }
+      .nav-links a {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--secondary);
+      }
+      .nav-links a.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      main {
+        max-width: 768px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .back:hover { color: var(--text); }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      .meta {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 24px 0;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 16px;
+        color: var(--text);
+      }
+      p, li {
+        font-size: 14px;
+        color: var(--secondary);
+      }
+      ul {
+        padding-left: 20px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        background: var(--surface);
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: var(--text);
+      }
+      a { color: var(--accent); }
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 16px 24px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      footer a {
+        color: var(--secondary);
+        margin: 0 10px;
+        text-decoration: none;
+      }
+      footer a:hover { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="/" class="brand">RemixLab</a>
+        <nav class="nav-links" aria-label="Legal navigation">
+          <a href="/privacy" class="active">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <a href="/" class="back">&larr; Back to Studio</a>
+      <h1>Privacy Policy</h1>
+      <p class="meta">RemixLab Video Remix Studio &middot; Last updated December 29, 2026</p>
+      <hr />
+
+      <section>
+        <h2>1. Local-First Video Editing</h2>
+        <p>
+          RemixLab processes video clipping, color grading, custom <code>.cube</code> LUTs, chroma key compositing, custom watermarks, and video exports directly on your device in the browser. Imported media files are not uploaded to RemixLab servers unless you explicitly click to post an exported clip to a connected social account.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Social Account Linking &amp; OAuth 2.0 Data</h2>
+        <p>
+          When you choose to connect a third-party platform (such as TikTok, Instagram, Pinterest, or X) using OAuth 2.0, RemixLab requests only the permissions needed to display your connected profile and publish clips you expressly approve:
+        </p>
+        <ul>
+          <li>
+            <strong>TikTok</strong> (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>): Used to display your creator nickname/username/avatar, query your publishing preferences (<code>creator_info</code>), and upload/post videos you submit.
+          </li>
+          <li>
+            <strong>Instagram, Pinterest, and X</strong>: Used only to display your linked username/avatar and upload videos you explicitly share.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Token Security &amp; Retention</h2>
+        <p>
+          OAuth access tokens and refresh tokens are exchanged and kept exclusively on the server inside temporary session memory tied to an <code>HttpOnly; Secure; SameSite=None</code> cookie. Tokens are never exposed to client-side JavaScript, never logged, and automatically expire after 7 days (or sooner if the provider revokes them).
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Unlinking &amp; Deleting Your Data</h2>
+        <p>
+          You can unlink any connected account immediately from <strong>Settings &gt; Connected Social Accounts</strong> or inside the <strong>Export &amp; Share</strong> dialog. Unlinking removes your session credentials from RemixLab. You can also clear all local preferences, custom LUTs, watermarks, and studio data anytime via <strong>Reset Studio Data</strong> in the footer, and revoke RemixLab access directly in your TikTok, Instagram, Pinterest, or X account security settings.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Third-Party Policies &amp; Contact</h2>
+        <p>
+          Content posted to third-party platforms is governed by that platform&apos;s own privacy policy, including the
+          <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" target="_blank" rel="noopener noreferrer">TikTok Privacy Policy</a>.
+          RemixLab does not sell, rent, or share personal information with data brokers or advertisers. For privacy requests, contact the app administrator listed in the developer portal listing.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a href="/">Studio</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </footer>
+  </body>
+</html>

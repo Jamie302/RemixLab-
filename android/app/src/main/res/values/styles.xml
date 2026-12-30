@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.RemixLab" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/remixlab_bg</item>
+        <item name="android:statusBarColor">@color/remixlab_bg</item>
+        <item name="android:navigationBarColor">@color/remixlab_bg</item>
+        <item name="colorPrimary">@color/remixlab_accent</item>
+        <item name="colorSecondary">@color/remixlab_accent</item>
+    </style>
+</resources>
